@@ -45,7 +45,7 @@ directories across both artifact trees, and a four-lens adversarial review.
 **Governs:** the next campaign. Supersedes the "Candidate increments" ordering in
 [experiments.md](../experiments.md) until Phase 1 returns a verdict, and corrects two
 factual claims in that file's "Ground truth" and "Retro takeaways" sections (§3, item 0.6).
-**Rules it operates under:** [CLAUDE.md](../../CLAUDE.md) §2 (no bandaids), §3 (testing),
+**Rules it operates under:** [AGENTS.md](../../AGENTS.md) §2 (no bandaids), §3 (testing),
 §9 (GAN experiment discipline).
 
 ---
@@ -194,7 +194,7 @@ The defensible mechanistic statement is narrower and lives in §1.4.
 | **B2** | **The critic is trained deep on a frozen 4-image batch.** `images` and `noise` are both fixed across all `disc_steps` inner iterations ([trainer.py:694](../../src/snowgan/trainer.py#L694), [706](../../src/snowgan/trainer.py#L706)). Gulrajani Algorithm 1 samples a fresh real minibatch *inside* the `n_critic` loop. | At `batch_size 4` the critic takes N Adam steps against a 4-point empirical distribution with the GP estimated on 4 interpolate segments, then the generator takes 3 Adam steps down that stale direction at full step size. This is the largest deviation from the reference implementation in the repo. (Augmentation *is* redrawn per iteration, so the critic sees N augmented views of the same 4 images — not N identical batches.) |
 | **B3** | **`adaptive_steps` ratchets across restarts.** It persists `training_steps`, and `_base_disc_steps` re-reads it next launch while `max_steps = base × 2`. | The ratio is a random walk with memory: 2 → 61 in the released run, 1 in the dead ones. Its decision metric compares two uncalibrated WGAN magnitudes. |
 | **B4** | **DiffAugment is not applied in the generator step.** Critic update augments ([trainer.py:711-712](../../src/snowgan/trainer.py#L711)); generator update feeds raw fakes at [trainer.py:786](../../src/snowgan/trainer.py#L786). Also `augment.py` has no **translation** — DiffAugment's strongest component for small data. | Critic trains on one distribution, generator optimizes against it on another. |
-| **B5** | **Training ignores the persisted splits.** `batch()` filters on `datatype` only ([dataset.py:296](../../src/snowgan/data/dataset.py#L296)); nothing consults `trained_pool`. | **The GAN trains on its own `test_pool`.** Every downstream AvAI probe number against these backbones is contaminated — and CLAUDE.md §9 calls that probe "the real metric." |
+| **B5** | **Training ignores the persisted splits.** `batch()` filters on `datatype` only ([dataset.py:296](../../src/snowgan/data/dataset.py#L296)); nothing consults `trained_pool`. | **The GAN trains on its own `test_pool`.** Every downstream AvAI probe number against these backbones is contaminated — and AGENTS.md §9 calls that probe "the real metric." |
 | **B6** | **No instrument.** `‖∇_x D‖` is computed and discarded ([losses.py:31](../../src/snowgan/losses.py#L31)); `disc_loss` conflates W, λ·GP, and (when multiscale is on) `0.5 × W_lowres` from a critic that has **no gradient penalty at all** and never influences the generator. | No verdict in experiments.md was reached with a number that means what it was read to mean. |
 | **B7** | **FID is broken four ways** and the control was about to gate checkpointing on it: n=64 against 2048-dim features (rank-deficient); `np.linalg.eigh(sigma_r @ sigma_f)` on a non-symmetric product ([trainer.py:492](../../src/snowgan/trainer.py#L492)); modality hardcoded to `magnified_profile` ([trainer.py:476](../../src/snowgan/trainer.py#L476)); reals drawn from the live training pointer. | Use KID (Bińkowski 2018), which is unbiased at small n, on a held-out pool. |
 | **B8** | **No memorization check anywhere.** Latent diversity and saturation are properties of the generator alone. | With 2,350 magnified_profile images and ~34k critic updates per image, memorization is the most likely *success* mode and would pass every gate. |
@@ -273,7 +273,7 @@ copied from it wipes the log on every restart). Stamp each record with a per-pro
 `launch_id` and a monotonic counter — `global_step` persists only every 50 steps and rewinds
 on restart, and `batch` is recovered by globbing snapshot dirs and rewinds up to 999. Gates
 read the last launch's rows, keyed on `global_step`, last occurrence. Rename note: UPGRADES
-#16 calls this `loss.jsonl`; update it in the same commit (CLAUDE.md §7).
+#16 calls this `loss.jsonl`; update it in the same commit (AGENTS.md §7).
 
 **0.5 — Validity fixes.** (a) `batch()` consults `trained_pool` (B5). (b) `--fid_interval 0`
 until FID is replaced by KID on a held-out pool, and fix the `eigh`-on-non-symmetric-product
@@ -452,7 +452,7 @@ before the next run starts.
 
 ## 9. What revision 1 got wrong
 
-Recorded because CLAUDE.md §9 exists to stop the same ground being re-derived.
+Recorded because AGENTS.md §9 exists to stop the same ground being re-derived.
 
 | Claim | Status |
 |---|---|

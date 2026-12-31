@@ -4,7 +4,7 @@
 the pools onto both configs specifically so AvAI can evaluate against
 `test_pool` — but no batch path ever consulted them. `batch()` filtered on
 `datatype` alone, so the GAN trained on its own held-out groups and every
-downstream transfer probe against these backbones was contaminated. CLAUDE.md
+downstream transfer probe against these backbones was contaminated. AGENTS.md
 §9 calls that probe "the real metric".
 
 Tests bypass DataManager.__init__ (which calls load_dataset) via __new__ and a

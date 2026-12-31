@@ -34,7 +34,7 @@ class MetricsLog:
     Failures to write are swallowed with a one-time warning: the run log is an
     observation channel, and losing it must never take down a training run that
     is otherwise healthy. (This is a deliberate, documented exception to
-    CLAUDE.md §2 rather than a bandaid — the recovery path is "training
+    AGENTS.md §2 rather than a bandaid — the recovery path is "training
     continues, log is incomplete", which is the correct behavior for telemetry.)
     """
 

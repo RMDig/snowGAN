@@ -1,4 +1,4 @@
-"""Regression tests for the two-lens review findings (CLAUDE.md §1.3, §3).
+"""Regression tests for the two-lens review findings (AGENTS.md §1.3, §3).
 
 Each test fails under the pre-review behavior. Grouped by the defect it pins.
 """

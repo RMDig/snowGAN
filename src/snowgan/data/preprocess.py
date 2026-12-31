@@ -144,7 +144,7 @@ def preprocess_image(image, resolution, *, mask_board=False):
     # a device sync on every image (~0.5 ms/img measured on an RTX 5080), so
     # the GPU cannot pipeline across images -- plus it floods stdout. This is
     # the hottest loop in the data pipeline; keep it sync-free. (UPGRADES #51;
-    # CLAUDE.md §6: print is legacy.)
+    # AGENTS.md §6: print is legacy.)
     if mask_board:
         image = mask_blue_board(image)
     return (tf.cast(image, tf.float32) / 127.5) - 1.0

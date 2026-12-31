@@ -26,7 +26,7 @@ dependency is fine for now); do not vendor its source into AvAI.
 All authoritative design lives in the snowGAN repo at `~/Scripts/snowGAN/`. Read in this
 order:
 
-1. `~/Scripts/snowGAN/CLAUDE.md` — the systems-engineering operating manual. Apply all
+1. `~/Scripts/snowGAN/AGENTS.md` — the systems-engineering operating manual. Apply all
    of its rules to AvAI work too: four-phase session workflow, two-lens review before
    full-suite runs, hard no-bandaids rule. These rules travel with the project family,
    not with a single repo.
@@ -166,7 +166,7 @@ Pick (1) unless label coverage forces you to (2).
 
 ## 5. Execution phases
 
-Apply snowGAN's `CLAUDE.md` four-phase workflow to each phase below: plan → focused
+Apply snowGAN's `AGENTS.md` four-phase workflow to each phase below: plan → focused
 tests → two-lens review → full suite before push.
 
 ### 5.1 Phase 1 — project skeleton (start: snowGAN Week 1, in parallel)
@@ -183,7 +183,7 @@ tests → two-lens review → full suite before push.
   against which AvAI code can be unit-tested without loading real weights. This lets
   Phase 2–4 progress while snowGAN prerequisites land.
 - Add `.github/workflows/ci.yml` running `pytest`, `ruff check`, `mypy src/avai`.
-- Add `AvAI/CLAUDE.md` that points at `~/Scripts/snowGAN/CLAUDE.md` as the canonical
+- Add `AvAI/AGENTS.md` that points at `~/Scripts/snowGAN/AGENTS.md` as the canonical
   operating manual ("rules travel with the project family").
 
 **Gate:** CI green on an empty test suite. Stop here if CI is red.
@@ -233,7 +233,7 @@ patched). A fresh snowGAN training run has produced a real backbone.
   - Loads the real backbone.
   - Builds the multi-task head.
   - Configures optimizer, class weights, callbacks (TensorBoard, EarlyStopping,
-    ModelCheckpoint — atomic writes, see CLAUDE.md §4).
+    ModelCheckpoint — atomic writes, see AGENTS.md §4).
   - Runs `model.fit(train_ds, validation_data=val_ds, ...)`.
   - Writes artifacts to `avai/{run_name}/` with a run manifest (git SHA, seed, snowGAN
     backbone SHA, split manifest, config snapshot).
@@ -276,7 +276,7 @@ transfer ≈ scratch, stop and investigate before adding more heads.
 
 ## 6. Guardrails — apply to every phase
 
-From `~/Scripts/snowGAN/CLAUDE.md`. Re-stated here so they're non-optional in AvAI:
+From `~/Scripts/snowGAN/AGENTS.md`. Re-stated here so they're non-optional in AvAI:
 
 - **No bandaids.** If a test fails, find the root cause upstream. Casting, try/except,
   tolerance bumping, and skipping cases are all forbidden as default fixes. If a bandaid

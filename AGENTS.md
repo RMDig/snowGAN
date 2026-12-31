@@ -1,8 +1,13 @@
-# CLAUDE.md — snowGAN systems engineering guide
+# AGENTS.md — snowGAN systems engineering guide
 
-Operating instructions for Claude when working in this repo (and its sibling AvAI repo).
-These rules are enforced; deviations require an explicit override from Denny in the current
-session.
+Operating instructions for every coding agent and contributor working in this repo (and its
+sibling AvAI repo), whatever the tool. These rules are enforced; deviations require an
+explicit override from Denny in the current session.
+
+This is the only instruction file. Don't add a `CLAUDE.md`, `GEMINI.md` or any other
+per-tool rules file: a tool that finds its own file may stop reading this one, and the
+others never see it. Section numbers are cited from code and docs (`AGENTS.md §5`), so
+add new sections at the end and never renumber.
 
 ## 1. Session workflow
 
@@ -177,3 +182,15 @@ a build; it is governed by controls, not vibes.
   was already tried is the waste this section exists to prevent.
 - **Research justifies changes.** A proposed increment cites a reason (repo evidence or a
   source), not a guess. "Might help" is not a plan.
+
+## 10. Private notes
+
+The owner's agents share notes in `~/.agents/memory/snowgan/`; start with its `MEMORY.md`.
+Say in your first reply whether you could read it. If it is missing or your sandbox blocks
+it, carry on and don't search for it elsewhere.
+
+- Notes are background and may be stale: check them against the code.
+- Record a lasting fact there, not in your tool's own private memory. If every contributor
+  needs it, propose adding it to this file instead.
+- This repository is public. Never copy a note into it without the owner's approval, and
+  never write credentials into a note.

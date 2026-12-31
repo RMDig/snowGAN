@@ -53,7 +53,7 @@ def cosine_decayed_lr(base_lr, lr_min, post_fade_step, decay_steps):
 def _git_sha() -> str:
     """Short git SHA of the working tree, or "unknown".
 
-    CLAUDE.md §6 requires every run to log its SHA. This plan exists because
+    AGENTS.md §6 requires every run to log its SHA. This plan exists because
     config forensics could not separate "the recipe changed" from "a regression
     landed"; without the SHA in the run log, the next campaign inherits the same
     ambiguity.
@@ -234,7 +234,7 @@ class Trainer:
         # 0-variable skeleton (2026-06-09). The live top-level checkpoint is now
         # written on the step interval in train() via the atomic _atomic_save_weights,
         # which is both signal-safe (written during the run, not at exit) and
-        # crash-safe. (CLAUDE.md §4 "no atexit for correctness-critical state";
+        # crash-safe. (AGENTS.md §4 "no atexit for correctness-critical state";
         # UPGRADES #8.)
 
         print("Trainer initialized...")
@@ -246,7 +246,7 @@ class Trainer:
         # _sync_fade_progress runs a few lines below and persists it, so a later
         # assignment meant the very first sync raised AttributeError on every
         # single run and was swallowed by that method's try/except. Resume state
-        # belongs together (CLAUDE.md §5).
+        # belongs together (AGENTS.md §5).
         self.critic_updates = int(getattr(self.gen.config, 'critic_updates', 0) or 0)
         self.fade_steps = max(1, int(getattr(self.gen.config, 'fade_steps', 1)))
         self.fade_complete = not (getattr(self.gen.config, 'fade', False) and getattr(self.gen, 'fade_endpoints', None) is not None)
@@ -349,7 +349,7 @@ class Trainer:
         # training stream. Drawing probe noise from the global TF RNG would
         # shift every subsequent noise draw and augmentation decision, making a
         # run with instrumentation non-comparable to one without at the same
-        # seed (CLAUDE.md §3, determinism).
+        # seed (AGENTS.md §3, determinism).
         self._probe_rng = tf.random.Generator.from_seed(int(getattr(self.gen.config, 'seed', 42)) + 1)
         # Hard step cap; 0 = uncapped.
         self.max_steps = int(getattr(self.gen.config, 'max_steps', 0) or 0)
@@ -1369,7 +1369,7 @@ class Trainer:
         gone (observed: ``generator.weights.h5`` reduced to 10 KB / 0 datasets,
         2026-06-09). Writing to a sibling temp and renaming makes the swap atomic
         on the same filesystem — a crash mid-write leaves the previous good file
-        intact. (CLAUDE.md atomic-write rule; UPGRADES #8.)
+        intact. (AGENTS.md atomic-write rule; UPGRADES #8.)
 
         Keras infers the serialization format from the extension, so the temp
         name keeps the ``.weights.h5`` suffix (a bare ``.tmp`` would be rejected).
@@ -1656,7 +1656,7 @@ class Trainer:
             try:
                 cfg.fade_step = target_step
                 # Mirrored with fade_step because it is resume state in the same
-                # sense (CLAUDE.md §5): gates are expressed in critic updates, so
+                # sense (AGENTS.md §5): gates are expressed in critic updates, so
                 # a counter that silently restarts at 0 on resume moves every
                 # gate. Initializing it from config without ever writing it back
                 # made the "accumulated, not derived" fix a no-op across restarts.

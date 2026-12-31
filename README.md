@@ -92,7 +92,7 @@ Auto-generates `MANIFEST.md` from the run's configs, validates required artifact
 
 ## Documentation
 
-- [CLAUDE.md](CLAUDE.md) — systems-engineering operating manual (session workflow,
+- [AGENTS.md](AGENTS.md) — systems-engineering operating manual (session workflow,
   two-lens review, no-bandaids rule). Read this first if you're contributing.
 - [docs/architecture.md](docs/architecture.md) — system map: runtime flow, data pipeline,
   model shapes, loss math, checkpointing.

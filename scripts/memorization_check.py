@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Is the generator reproducing training images, or modelling the distribution?
 
-The CLAUDE.md §9 scoreboard's cheap tier (latent diversity, saturation) is a
+The AGENTS.md §9 scoreboard's cheap tier (latent diversity, saturation) is a
 property of the generator *in isolation*: a model that perfectly memorized 2,000
 images passes all of it. This is the check that separates the two, and it is the
 one that decides whether more training or more data is the right next spend.

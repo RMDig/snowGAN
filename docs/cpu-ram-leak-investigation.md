@@ -83,5 +83,5 @@ different-vintage discriminator). Back up the corrupt top-level files first.
 Training resumes from the highest `batch_*` directory.
 
 **Recommended fix (🔴):** make `save_model` write to `tmp + os.replace()` per the
-atomic-write rule in CLAUDE.md, so a crash can never corrupt the last-good
+atomic-write rule in AGENTS.md, so a crash can never corrupt the last-good
 checkpoint again.
