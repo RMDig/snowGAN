@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The CLAUDE.md §9 kill-check, as a tool instead of a snippet to paste.
+"""The AGENTS.md §9 kill-check, as a tool instead of a snippet to paste.
 
 Loads a generator from a save_dir and reports the scoreboard's cheap tier:
 latent diversity, output saturation, output std — plus an optional

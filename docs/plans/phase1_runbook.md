@@ -197,7 +197,7 @@ The failure mode is a small share **and** a norm far from 1.
 
 ## 4. Logging the result
 
-CLAUDE.md §9: a row in [../experiments.md](../experiments.md) **before** the next
+AGENTS.md §9: a row in [../experiments.md](../experiments.md) **before** the next
 run starts. Record base commit, the single change, the scoreboard result, and the
 verdict. The `run_start` record at the top of `metrics.jsonl` has the resolved
 recipe — copy from that, not from the config file, which the trainer mutates.

@@ -9,7 +9,7 @@ answers the questions the scoreboard turns on:
   - does the penalty bind?              -> gp_weighted vs wasserstein
   - what were the live dynamics?        -> disc_steps / gen_steps / lrs
 
-``DataManager`` is stubbed so the test needs no HF download (CLAUDE.md §3:
+``DataManager`` is stubbed so the test needs no HF download (AGENTS.md §3:
 sub-second focused tests, no real downloads, 64x64 not 1024x1024).
 """
 

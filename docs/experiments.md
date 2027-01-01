@@ -2,7 +2,7 @@
 
 The running record of training experiments. One row per run. Fill a row **before**
 starting the next run — this log is the memory that stops us re-deriving what we already
-tried. Governed by [CLAUDE.md §9](../CLAUDE.md).
+tried. Governed by [AGENTS.md §9](../AGENTS.md).
 
 ## The scoreboard (applied identically to every run)
 
@@ -47,7 +47,7 @@ it is evidence the generator is bad, not that the critic is unconstrained.
 ## Protocol
 
 - One architectural piece per campaign; multiple tuning runs on that piece are expected
-  (vary only its own knobs). Judge a piece by its best-tuned run. See CLAUDE.md §9.
+  (vary only its own knobs). Judge a piece by its best-tuned run. See AGENTS.md §9.
 - Ground truth = a baseline that **provably trains from scratch**, not one that only loads
   old weights.
 
@@ -536,7 +536,7 @@ and 4 (LR anneal) now have direct evidence behind them.
 
 Repo inventory + web research (WGAN small-data stabilization) converged. Apply only
 after experiment 0 establishes a training baseline; one piece per campaign (multiple
-tuning runs per piece allowed — CLAUDE.md §9). Verdict column filled as we test.
+tuning runs per piece allowed — AGENTS.md §9). Verdict column filled as we test.
 
 | Rank | Increment | Cost | Evidence | Verdict |
 |------|-----------|------|----------|---------|

@@ -221,7 +221,7 @@ break the checkpoint format).
 
     Root cause: `training_steps` served as both the launch parameter and the live
     adaptive counter, and persisting it conflated the two. Note `training_steps` is not
-    in the resume-state contract (CLAUDE.md §5 lists `train_ind`, `seen_profiles`,
+    in the resume-state contract (AGENTS.md §5 lists `train_ind`, `seen_profiles`,
     `fade_step`, `current_epoch`, `global_batch`) — it was never meant to survive a
     process.
 
@@ -305,7 +305,7 @@ Full write-up and the campaign that acts on them:
     `derive_splits` partitioned groups 80/10/10 and `Trainer` mirrored the pools onto both
     configs specifically so AvAI could evaluate against `test_pool` — but `batch()`
     filtered on `datatype` alone and no batch path ever consulted them. **The GAN trained
-    on its own test pool**, which invalidates the downstream transfer probe CLAUDE.md §9
+    on its own test pool**, which invalidates the downstream transfer probe AGENTS.md §9
     calls "the real metric", for both released backbones. Now gated on `honor_splits`
     (default **on**; `--no-honor_splits` reproduces the old stream). Excludes
     validation+test rather than filtering *to* `trained_pool`, because the pools derive
@@ -449,7 +449,7 @@ Full write-up and the campaign that acts on them:
 67. **Preview PNGs are named by `batch`, which rewinds on restart.** 🟡 OPEN.
     `batch` is recovered by globbing snapshot dirs, so it rewinds to the last multiple
     of `cleanup_milestone`; previews named `batch_{batch}_synthetic` therefore replay
-    and overwrite earlier images with ones from a LATER training state. CLAUDE.md §9's
+    and overwrite earlier images with ones from a LATER training state. AGENTS.md §9's
     scoreboard item 2 is "open `synthetic_images/*.png`" — that timeline is non-monotone
     across a restart with nothing saying so. Name previews by `global_step`.
 
@@ -695,7 +695,7 @@ Full write-up and the campaign that acts on them:
     ms/image of pure sync (0.60 ms with the two syncs vs 0.10 ms pipelined, 6×) — ~71 s of
     GPU stall per snowGradient epoch (~143k accesses) from this line alone, separate from
     the URL-backed-image HTTP fetch cost (a distinct, larger issue not addressed here).
-    Fix: deleted the print (CLAUDE.md §6 — print is legacy). Regression test
+    Fix: deleted the print (AGENTS.md §6 — print is legacy). Regression test
     `tests/unit/test_preprocess_no_sync_print.py` asserts `preprocess_image` emits no
     per-image stdout and still normalizes to [-1, 1].
 
@@ -748,7 +748,7 @@ Full write-up and the campaign that acts on them:
 
 27. ~~**Fix the README CLI example.**~~ **Resolved 2026-04-18:** space inserted between
     `keras/` and `--gen_steps` in the README. A `Documentation` section was also added
-    to the README pointing at `CLAUDE.md` and all files under `docs/`.
+    to the README pointing at `AGENTS.md` and all files under `docs/`.
 
 41. **LeakyReLU `negative_slope=0.25` is non-standard.**
     [config.py:85](../src/snowgan/config.py#L85) (and the layer constructors in
@@ -863,7 +863,7 @@ Proposed root-cause fix: a single `Checkpointer` module owns all persistence:
 Shipping this retires #8, #16, #26, #34, #35, #36, #39 in one coherent change and
 eliminates a whole class of future bugs. (#17 is already resolved independently —
 PR #10 — but the pattern still applies to the rest.) Until this exists, the
-individual fixes are bandaids (in the sense of CLAUDE.md §2 — the symptom goes
+individual fixes are bandaids (in the sense of AGENTS.md §2 — the symptom goes
 away, the design defect persists).
 
 ## Suggested sequencing

@@ -23,7 +23,7 @@
 # DO NOT fold increments into this run (LR anneal, the DiffAugment generator-step
 # fix, fresh reals per critic step). Each is queued as its own campaign; stacking
 # one here produces a result that cannot be attributed, which is the trap
-# CLAUDE.md §9 was written after.
+# AGENTS.md §9 was written after.
 #
 # Cost: ~0.6 s/step measured on the RTX 5080 with the local 1024 mirror
 # => ~17-22 h for 100,000 steps. Expect ~1 restart from the CPU-RAM leak

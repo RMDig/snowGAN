@@ -3,7 +3,7 @@
 **Status:** metrics validated 2026-09-29, arms not started. Metric revised after the
 noise probe found the original one produced false positives — see §2.
 **Governs:** the next three training runs. Operates under
-[CLAUDE.md](../../CLAUDE.md) §9 (one piece per campaign, judged by a fixed scoreboard,
+[AGENTS.md](../../AGENTS.md) §9 (one piece per campaign, judged by a fixed scoreboard,
 logged before the next run starts).
 **Reference:** [training_dynamics_recovery_plan.md](training_dynamics_recovery_plan.md)
 for how we got here; [experiments.md](../experiments.md) for the baseline result.

@@ -135,14 +135,14 @@ config_template = {
             "max_steps": 0,
             # Exclude validation_pool / test_pool groups from the training
             # stream (plan 0.5a). Default on: training on the held-out pools
-            # invalidates the downstream probe CLAUDE.md §9 calls the real metric.
+            # invalidates the downstream probe AGENTS.md §9 calls the real metric.
             "honor_splits": True,
             # Local mirror of the dataset images. The HF `image` column is
             # URL-backed (one HTTP GET per image per epoch, ~2 s each); pointing
             # this at a local tree keyed by the manifest's `file_path` makes the
             # data pipeline ~290x faster. None = use the remote column.
             "image_root": None,
-            # Accumulated critic updates (resume state, CLAUDE.md §5). Gates are
+            # Accumulated critic updates (resume state, AGENTS.md §5). Gates are
             # expressed on this axis, so it must survive a restart.
             "critic_updates": 0,
             # Snapshot retention (UPGRADES #66). Keep every Nth batch_* dir for
@@ -226,7 +226,7 @@ def _resolve_pre_gen_norm_architecture(config_json):
     This runs on every load, the trainer's included, so resuming (or reusing as
     a starting config) any pre-b4e0677 save_dir now builds the v0.1 generator
     rather than the current default. It says so on stdout, because a silent
-    architecture change is a confound (CLAUDE.md §9).
+    architecture change is a confound (AGENTS.md §9).
     """
     if "gen_norm" in config_json:
         return
@@ -358,7 +358,7 @@ class build:
         dest_dir = os.path.dirname(self.config_filepath) or "."
         os.makedirs(dest_dir, exist_ok=True)
 
-        # Atomic write (CLAUDE.md §4, UPGRADES #34). This file holds `fade_step`,
+        # Atomic write (AGENTS.md §4, UPGRADES #34). This file holds `fade_step`,
         # which is the ONLY source of global_step on resume, plus train_ind and
         # the split pools. A signal during a plain `open(...,'w')` truncates it,
         # and `build.load_config` has no guard around json.load — so the next
